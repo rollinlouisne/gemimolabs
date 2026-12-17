@@ -1,22 +1,24 @@
 # Gemimo Labs
-### Independent Research Lab
 
-Independent research lab building infrastructure technology for education and finance to leverage development exponentially at national scale.
+A bilingual research and explanatory publication focused on subjects that matter to Haitian audiences.
 
-Live: https://gemimo-labs.vercel.app
+The site is built with React, TypeScript, Vite, and React Router. English pages live under `/en/`; Haitian Creole pages live under `/ht/`. `/` is a neutral edition selector.
 
-## Overview
-Gemimo Labs researches, prototypes, and builds foundational systems for education and finance.
+## Run locally
 
-We build 3 layers:
-- Educational Infrastructure
-- Financial Infrastructure
-- Verified Care Delivery
-
-This repository is the codebase for the Gemimo Labs platform.
-
-## Run Locally
+```sh
 npm install
 npm run dev
+```
 
-© 2026 Gemimo Labs
+The site does not require API keys. To set a canonical site origin for generated metadata and the sitemap, set `VITE_SITE_URL` in `.env.local`. If it is unset, local pages use the current browser origin; Vercel builds use the configured production domain or deployment URL.
+
+## Build
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+The build creates static HTML for the localized routes, along with `sitemap.xml` and `robots.txt` in `dist/`. The public archive intentionally contains only reviewed material; add future publications to `src/data/editorial.ts` with both language editions and verified metadata.

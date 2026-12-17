@@ -1,0 +1,119 @@
+{
+  "root": {
+    "path": "/",
+    "title": "Gemimo Labs — Research and explanation",
+    "description": "A Haitian research and explanatory media initiative exploring complex subjects with clarity and context."
+  },
+  "locales": {
+    "en": {
+      "home": {
+        "path": "/en/",
+        "title": "Gemimo Labs — Research and explanation",
+        "description": "A Haitian research and explanatory media initiative exploring complex subjects with clarity and context."
+      },
+      "explore": {
+        "path": "/en/explore/",
+        "title": "Explore — Gemimo Labs",
+        "description": "Search Gemimo Labs publications and browse the archive by subject."
+      },
+      "about": {
+        "path": "/en/about/",
+        "title": "About — Gemimo Labs",
+        "description": "Learn about Gemimo Labs, its purpose, editorial interests, and approach to research and explanation."
+      },
+      "editorialApproach": {
+        "path": "/en/articles/editorial-approach/",
+        "slug": "editorial-approach",
+        "title": "An editorial note on research and explanation — Gemimo Labs",
+        "description": "What Gemimo Labs aims to investigate, explain, and publish for Haitian audiences."
+      },
+      "categories": {
+        "technology": {
+          "path": "/en/technology/",
+          "slug": "technology",
+          "title": "Technology — Gemimo Labs",
+          "description": "Publications about technology, its systems, and its effects on Haitian life."
+        },
+        "infrastructure": {
+          "path": "/en/infrastructure/",
+          "slug": "infrastructure",
+          "title": "Infrastructure — Gemimo Labs",
+          "description": "Publications about the physical and institutional systems that shape everyday life."
+        },
+        "education": {
+          "path": "/en/education/",
+          "slug": "education",
+          "title": "Education — Gemimo Labs",
+          "description": "Publications about education, learning, and the systems that support them."
+        },
+        "finance": {
+          "path": "/en/finance/",
+          "slug": "finance",
+          "title": "Finance — Gemimo Labs",
+          "description": "Publications about finance, money, and the institutions and systems around them."
+        },
+        "historySociety": {
+          "path": "/en/history-society/",
+          "slug": "history-society",
+          "title": "History & Society — Gemimo Labs",
+          "description": "Publications examining history, society, and the forces that connect them."
+        }
+      }
+    },
+    "ht": {
+      "home": {
+        "path": "/ht/",
+        "title": "Gemimo Labs — Rechèch ak eksplikasyon",
+        "description": "Yon inisyativ ayisyen k ap fè rechèch epi bay eksplikasyon sou sijè konplèks ak klète ak kontèks."
+      },
+      "explore": {
+        "path": "/ht/explore/",
+        "title": "Eksplore — Gemimo Labs",
+        "description": "Chèche piblikasyon Gemimo Labs epi browse achiv la dapre sijè."
+      },
+      "about": {
+        "path": "/ht/apwopo/",
+        "title": "Konsènan — Gemimo Labs",
+        "description": "Aprann konnen Gemimo Labs, objektif li, enterè editoryal li yo ak fason li apwoche rechèch ak eksplikasyon."
+      },
+      "editorialApproach": {
+        "path": "/ht/atik/apwoch-editoryal/",
+        "slug": "apwoch-editoryal",
+        "title": "Nòt editoryal sou rechèch ak eksplikasyon — Gemimo Labs",
+        "description": "Sa Gemimo Labs vize egzamine, esplike epi pibliye pou piblik ayisyen an."
+      },
+      "categories": {
+        "technology": {
+          "path": "/ht/teknoloji/",
+          "slug": "teknoloji",
+          "title": "Teknoloji — Gemimo Labs",
+          "description": "Piblikasyon sou teknoloji, sistèm li yo ak efè yo sou lavi ann Ayiti."
+        },
+        "infrastructure": {
+          "path": "/ht/enfrastrikti/",
+          "slug": "enfrastrikti",
+          "title": "Enfrastrikti — Gemimo Labs",
+          "description": "Piblikasyon sou sistèm fizik ak enstitisyonèl ki enfliyanse lavi chak jou."
+        },
+        "education": {
+          "path": "/ht/edikasyon/",
+          "slug": "edikasyon",
+          "title": "Edikasyon — Gemimo Labs",
+          "description": "Piblikasyon sou edikasyon, aprantisaj ak sistèm ki soutni yo."
+        },
+        "finance": {
+          "path": "/ht/finans/",
+          "slug": "finans",
+          "title": "Finans — Gemimo Labs",
+          "description": "Piblikasyon sou finans, lajan, enstitisyon ak sistèm ki antoure yo."
+        },
+        "historySociety": {
+          "path": "/ht/istwa-sosyete/",
+          "slug": "istwa-sosyete",
+          "title": "Istwa ak sosyete — Gemimo Labs",
+          "description": "Piblikasyon ki egzamine listwa, sosyete ak fòs ki konekte yo."
+        }
+      }
+    }
+  }
+}
