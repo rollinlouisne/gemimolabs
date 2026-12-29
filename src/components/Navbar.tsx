@@ -1,49 +1,125 @@
-import { Link } from 'react-router-dom';
-import { FlaskConical, Menu, X } from 'lucide-react';
 import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import { CATEGORIES, UI_COPY } from '../data/editorialContent';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const { lang, toggleLang } = useLanguage();
+  const t = UI_COPY[lang].nav;
+
+  const navItems = [
+    { to: '/', label: t.home, end: true },
+    { to: '/explore', label: t.explore, end: false },
+    { to: '/about', label: t.about, end: false },
+    { to: '/search', label: t.search, end: false },
+  ];
 
   return (
-    <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex">
-            <Link to="/" className="flex-shrink-0 flex items-center gap-2">
-              <div className="bg-cyan-600 text-white p-1.5 rounded-lg">
-                <FlaskConical className="h-5 w-5" />
-              </div>
-              <span className="font-bold text-xl tracking-tight text-gray-900 uppercase">GEMIMO <span className="text-cyan-500">LABS</span></span>
-            </Link>
-          </div>
-          <div className="hidden md:flex md:items-center md:space-x-8">
-            <Link to="/" className="text-gray-600 hover:text-cyan-600 font-medium px-3 py-2 text-sm transition-colors">Home</Link>
-            <Link to="/blog" className="text-gray-600 hover:text-cyan-600 font-medium px-3 py-2 text-sm transition-colors">Read</Link>
-            <a href="#newsletter" className="bg-cyan-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold shadow-md hover:bg-cyan-700 transition-colors">Subscribe</a>
-          </div>
-          
-          <div className="flex items-center md:hidden">
+    <header className="sticky top-0 z-[100] bg-[#FAF9F5]/95 backdrop-blur-sm border-b border-[#DEDCD1]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20">
+        <div className="flex items-center justify-between gap-8 h-[84px]">
+          <Link
+            to="/"
+            onClick={() => setIsOpen(false)}
+            className="text-lg font-bold tracking-[-0.02em] text-[#000000] whitespace-nowrap shrink-0 hover:opacity-70 transition-opacity"
+          >
+            Gemimo Labs
+          </Link>
+
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `text-[16.68px] font-normal whitespace-nowrap shrink-0 transition-colors ${
+                    isActive
+                      ? 'text-[#000000] underline underline-offset-8 decoration-1'
+                      : 'text-[#3D3D3A] hover:text-[#000000] hover:underline hover:underline-offset-8'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="hidden md:flex items-center shrink-0">
             <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-500 hover:text-gray-700 focus:outline-none"
+              type="button"
+              onClick={toggleLang}
+              aria-label={t.langAria}
+              className="px-4 py-2 rounded-full bg-[#F5F4ED] border border-[#E8E6DC] hover:bg-[#E8E6DC] text-[13px] font-normal text-[#3D3D3A] hover:text-[#000000] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {t.langToggle}
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-nav"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[8px] bg-[#F5F4ED] border border-[#E8E6DC] text-[#000000]"
+          >
+            {isOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden bg-white border-b border-gray-100">
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <Link to="/" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:bg-gray-50">Home</Link>
-            <Link to="/blog" onClick={() => setIsOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-gray-900 hover:bg-gray-50">Read</Link>
-            <a href="#newsletter" onClick={() => setIsOpen(false)} className="block mt-4 text-center bg-cyan-600 text-white px-5 py-3 rounded-md text-base font-medium hover:bg-cyan-700 w-full">Subscribe</a>
+        <div
+          id="mobile-nav"
+          className="md:hidden bg-[#FAF9F5] border-t border-[#DEDCD1] px-6 py-6 space-y-5"
+        >
+          <nav aria-label="Mobile navigation" className="space-y-1">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setIsOpen(false)}
+                className={({ isActive }) =>
+                  `block py-3 text-base border-b border-[#DEDCD1] transition-colors ${
+                    isActive ? 'text-[#000000] font-semibold' : 'text-[#30302E]'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="space-y-1 pt-1">
+            {CATEGORIES.map((cat) => (
+              <Link
+                key={cat.slug}
+                to={`/category/${cat.slug}`}
+                onClick={() => setIsOpen(false)}
+                className="block py-2 text-sm text-[#5E5D59] hover:text-[#000000]"
+              >
+                {cat.name[lang]}
+              </Link>
+            ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              toggleLang();
+              setIsOpen(false);
+            }}
+            aria-label={t.langAria}
+            className="w-full py-2.5 px-4 rounded-full bg-[#E8E6DC] border border-[#DEDCD1] text-sm text-[#000000]"
+          >
+            {t.langToggle}
+          </button>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

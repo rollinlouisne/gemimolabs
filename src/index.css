@@ -1,1 +1,53 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+
+  --color-primary: #000000;
+  --color-canvas: #faf9f5;
+  --color-surface-card: #f5f4ed;
+  --color-surface-hero: #f0eee6;
+  --color-surface-button: #e8e6dc;
+  --color-body: #30302e;
+  --color-muted: #3d3d3a;
+  --color-faint: #5e5d59;
+  --color-hairline: #dedcd1;
+  --color-focus-ring: #154c92;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #30302e;
+    background-color: #faf9f5;
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #154c92;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

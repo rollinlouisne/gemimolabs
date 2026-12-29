@@ -1,77 +1,131 @@
 import { Link } from 'react-router-dom';
-import { FlaskConical, Facebook, Linkedin, Youtube } from 'lucide-react';
-
-const XIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 22.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-  </svg>
-);
+import { ArrowUpRight } from 'lucide-react';
+import { CATEGORIES, UI_COPY } from '../data/editorialContent';
+import { useLanguage } from '../i18n/LanguageContext';
+import { SocialLinks } from './SocialLinks';
 
 export function Footer() {
+  const { lang, setLang } = useLanguage();
+  const t = UI_COPY[lang];
+
   return (
-    <footer className="bg-gray-900 border-t border-gray-800 text-white">
-      <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
-        <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-          <div className="space-y-8 xl:col-span-1">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="bg-cyan-600 text-white p-1.5 rounded-lg">
-                <FlaskConical className="h-5 w-5" />
-              </div>
-              <span className="font-bold text-xl tracking-tight text-white uppercase">GEMIMO <span className="text-cyan-400">LABS</span></span>
+    <footer className="bg-[#000000] text-[#FAF9F5]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-20 py-16 lg:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
+          <div className="md:col-span-5 space-y-5">
+            <Link
+              to="/"
+              className="inline-block text-lg font-bold tracking-[-0.02em] text-[#FFFFFF] hover:opacity-75 transition-opacity"
+            >
+              Gemimo Labs
             </Link>
-            <p className="text-gray-400 text-base leading-relaxed max-w-xs">
-              An independent media content creation engine. Transforming complex topics into clear, high-density explanations that respect your audience's intelligence and time.
+            <p className="text-[14.68px] text-[#DEDCD1] leading-relaxed max-w-sm">
+              {t.footer.tagline}
             </p>
-            <div className="flex space-x-6">
-              <a href="https://twitter.com/gemimolabs" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                <span className="sr-only">X (formerly Twitter)</span>
-                <XIcon className="h-5 w-5" />
-              </a>
-              <a href="https://youtube.com/@gemimolabs" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                <span className="sr-only">YouTube</span>
-                <Youtube className="h-6 w-6" />
-              </a>
-              <a href="https://facebook.com/gemimolabs" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                <span className="sr-only">Facebook</span>
-                <Facebook className="h-6 w-6" />
-              </a>
-              <a href="https://linkedin.com/company/gemimolabs" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                <span className="sr-only">LinkedIn</span>
-                <Linkedin className="h-6 w-6" />
-               </a>
-            </div>
+            <SocialLinks variant="dark" />
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-8 xl:mt-0 xl:col-span-2">
-            <div className="md:grid md:grid-cols-2 md:gap-8">
-              <div>
-                <h3 className="text-sm font-semibold text-gray-300 tracking-wider uppercase">Content Pillars</h3>
-                <ul className="mt-4 space-y-4">
-                  <li><Link to="/blog?category=technology" className="text-base text-gray-400 hover:text-white transition-colors">Technology</Link></li>
-                  <li><Link to="/blog?category=science" className="text-base text-gray-400 hover:text-white transition-colors">Science</Link></li>
-                  <li><Link to="/blog?category=history" className="text-base text-gray-400 hover:text-white transition-colors">History</Link></li>
-                  <li><Link to="/blog?category=society" className="text-base text-gray-400 hover:text-white transition-colors">Society</Link></li>
-                  <li><Link to="/blog?category=business-finance" className="text-base text-gray-400 hover:text-white transition-colors">Business & Finance</Link></li>
-                </ul>
-              </div>
-              <div className="mt-12 md:mt-0">
-                <h3 className="text-sm font-semibold text-gray-300 tracking-wider uppercase">Organization</h3>
-                <ul className="mt-4 space-y-4">
-                  <li><span className="text-base text-gray-400">A subproject of Gemimo</span></li>
-                  <li><span className="text-base text-gray-400">Developed by Qwestmak</span></li>
-                  <li><Link to="/blog" className="text-base text-gray-400 hover:text-white transition-colors">Read Articles</Link></li>
-                  <li><a href="#newsletter" className="text-base text-gray-400 hover:text-white transition-colors">Subscribe</a></li>
-                </ul>
-              </div>
+
+          <div className="md:col-span-2">
+            <h2 className="text-[13px] font-semibold text-[#FFFFFF] mb-4">
+              {t.footer.navigationHeading}
+            </h2>
+            <ul className="space-y-3 text-[14.68px]">
+              <li>
+                <Link to="/" className="text-[#DEDCD1] hover:opacity-70 transition-opacity">
+                  {t.nav.home}
+                </Link>
+              </li>
+              <li>
+                <Link to="/explore" className="text-[#DEDCD1] hover:opacity-70 transition-opacity">
+                  {t.nav.explore}
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="text-[#DEDCD1] hover:opacity-70 transition-opacity">
+                  {t.nav.about}
+                </Link>
+              </li>
+              <li>
+                <Link to="/search" className="text-[#DEDCD1] hover:opacity-70 transition-opacity">
+                  {t.nav.search}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <h2 className="text-[13px] font-semibold text-[#FFFFFF] mb-4">
+              {t.footer.categoriesHeading}
+            </h2>
+            <ul className="space-y-3 text-[14.68px]">
+              {CATEGORIES.map((cat) => (
+                <li key={cat.slug}>
+                  <Link
+                    to={`/category/${cat.slug}`}
+                    className="text-[#DEDCD1] hover:opacity-70 transition-opacity"
+                  >
+                    {cat.name[lang]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-2 space-y-6">
+            <div>
+              <h2 className="text-[13px] font-semibold text-[#FFFFFF] mb-4">
+                {t.footer.connectHeading}
+              </h2>
+              <ul className="space-y-3 text-[14.68px]">
+                <li>
+                  <Link to="/about#contact" className="text-[#DEDCD1] hover:opacity-70 transition-opacity">
+                    {t.footer.contactLink}
+                  </Link>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/rollinlouisne/gemimolabs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-[#DEDCD1] hover:opacity-70 transition-opacity"
+                  >
+                    <span>GitHub</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="flex items-center gap-2 text-[13px]">
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-3 py-1 rounded-full border transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#FFFFFF] text-[#000000] border-[#FFFFFF]'
+                    : 'border-[#3D3D3A] text-[#DEDCD1] hover:border-[#FFFFFF]'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('ht')}
+                className={`px-3 py-1 rounded-full border transition-colors cursor-pointer ${
+                  lang === 'ht'
+                    ? 'bg-[#FFFFFF] text-[#000000] border-[#FFFFFF]'
+                    : 'border-[#3D3D3A] text-[#DEDCD1] hover:border-[#FFFFFF]'
+                }`}
+              >
+                HT
+              </button>
             </div>
           </div>
         </div>
-        <div className="mt-12 border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-base text-gray-400 xl:text-center shrink-0">
-            &copy; {new Date().getFullYear()} Qwestmak | Gemimo Labs. All rights reserved.
-          </p>
-          <div className="mt-4 md:mt-0 flex space-x-6 text-sm text-gray-400">
-            <span className="text-gray-500 italic">From facts to people. From business to news. Explained.</span>
-          </div>
+
+        <div className="mt-14 pt-8 border-t border-[#30302E] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-[13px] text-[#DEDCD1]">
+          <p>&copy; {new Date().getFullYear()} {t.footer.copyright}</p>
+          <p>gemimolabs.vercel.app</p>
         </div>
       </div>
     </footer>
