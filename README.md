@@ -3,7 +3,7 @@
 
 Independent research lab building infrastructure technology for education and finance to leverage development exponentially at national scale.
 
-Live: https://gemimo-labs.vercel.app
+Live: https://gemimolabs.vercel.app
 
 ## Overview
 Gemimo Labs researches, prototypes, and builds foundational systems for education and finance.
